@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guarani · Top Profils</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div id="auth" class="auth hidden">
+    <section class="auth-hero">
+      <div class="brand"><span class="logo"><img src="/logo.svg" alt="" /><b>G</b></span><span><strong>Guarani</strong><small>TOP PROFILS</small></span></div>
+      <div>
+        <h1>Le bon profil,<br />avant les autres.</h1>
+        <ul>
+          <li>Préqualifications analysées en un collage</li>
+          <li>Matching entre un besoin client et votre vivier</li>
+          <li>Dossiers client anonymisés prêts à envoyer</li>
+        </ul>
+      </div>
+      <p>Entrez dans la tribu.</p>
+    </section>
+    <section class="auth-side">
+      <div class="auth-box">
+        <h2 id="authTitle">Connexion</h2>
+        <p class="muted">Accès réservé à l’équipe Guarani.</p>
+        <div class="tabs">
+          <button type="button" class="tab active" data-tab="login">Se connecter</button>
+          <button type="button" class="tab" data-tab="register">Demander un accès</button>
+        </div>
+        <div id="authAlert" class="alert hidden" role="alert"></div>
+        <form id="loginForm">
+          <label>Email<input name="email" type="text" placeholder="prenom.nom@guarani.fr" autocomplete="username" /><small>Laisser vide pour l’administrateur principal.</small></label>
+          <label>Mot de passe<input name="password" type="password" required autocomplete="current-password" /></label>
+          <button class="btn primary block">Se connecter</button>
+        </form>
+        <form id="registerForm" class="hidden">
+          <label>Prénom et nom<input name="fullName" type="text" required /></label>
+          <label>Email<input name="email" type="email" required /></label>
+          <label>Fonction<input name="roleTitle" type="text" placeholder="Recruteur, RH, Business manager" /></label>
+          <label>Mot de passe (8 caractères minimum)<input name="password" type="password" required minlength="8" autocomplete="new-password" /></label>
+          <button class="btn primary block">Envoyer la demande</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <a href="#/" class="brand top-brand">
+          <span class="logo"><img src="/logo.svg" alt="" /><b>G</b></span>
+          <span><strong>Guarani</strong><small>Top Profils</small></span>
+        </a>
+        <nav id="nav" class="topnav" aria-label="Navigation principale"></nav>
+        <div class="top-right">
+          <div class="top-search">
+            <span class="top-search-ico" aria-hidden="true">🔍</span>
+            <input id="globalSearch" type="search" placeholder="Rechercher un candidat, outil, lieu..." aria-label="Recherche globale" />
+          </div>
+          <a href="#/vivier" class="notif-btn" id="notifBtn" title="Fiches à compléter et demandes" aria-label="Alertes">
+            🔔<span class="notif-badge hidden" id="notifBadge">0</span>
+          </a>
+          <button type="button" class="user-chip" id="userChip" title="Déconnexion" data-action="logout">
+            <span class="user-initials" id="meInitials">GU</span>
+            <span class="user-chevron">⌄</span>
+          </button>
+          <span id="meName" class="hidden"></span>
+          <span id="meRole" class="hidden"></span>
+        </div>
+      </div>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+
+  <dialog id="dialog"></dialog>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

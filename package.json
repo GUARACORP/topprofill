@@ -1,0 +1,13 @@
+{
+  "name": "guarani-top-profils",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/check.mjs",
+    "start": "node server/render.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": { "pg": "^8.13.1" }
+}
